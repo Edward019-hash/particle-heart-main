@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0a1a 0%, #0f0f23 100%);
+    overflow: hidden;
+    font-family: "Inter", sans-serif;
+    color: #ffffff;
+}
+
+#container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ══════════════════════════════════════════
+   ESTILO EDWARD-NIGHT - INPUT CON GLOW NEÓN
+   ══════════════════════════════════════════ */
+.input-container {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    width: 90%;
+    max-width: 380px;
+    padding: 0 1rem;
+}
+
+.input-wrapper {
+    background: rgba(10, 10, 25, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 60px;
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:hover {
+    background: rgba(15, 15, 35, 0.85);
+    border-color: rgba(255, 0, 102, 0.6);
+    box-shadow: 0 0 30px rgba(255, 0, 102, 0.2);
+}
+
+input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 1.25rem;
+    color: #00ffff;
+    font-size: 1rem;
+    font-weight: 500;
+    min-width: 0;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+input::placeholder {
+    color: rgba(0, 255, 255, 0.4);
+    font-weight: 400;
+}
+
+/* ══════════════════════════════════════════
+   BOTÓN NEÓN EDWARD-NIGHT
+   ══════════════════════════════════════════ */
+button {
+    background: linear-gradient(135deg, #ff0066 0%, #cc00ff 100%);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    color: white;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 0 15px rgba(255, 0, 102, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(255, 0, 102, 0.7), 0 4px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #ff1a75 0%, #d600ff 100%);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.button-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.button-content svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+    stroke: white;
+}
+
+button:hover .button-content svg {
+    transform: translateX(3px);
+}
+
+/* ══════════════════════════════════════════
+   CRÉDITOS ESPECIALES - HECHO POR EDWARD-NIGHT
+   ══════════════════════════════════════════ */
+.credits {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 1.5rem;
+    z-index: 10;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 40px;
+    letter-spacing: 0.5px;
+    border-left: 3px solid #ff0066;
+    border-right: 1px solid rgba(0, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.credits a {
+    color: #ff66aa;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.credits a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 6px #00ffff;
+}
+
+.credits::before {
+    content: "⚡ ";
+    color: #00ffff;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.credits::after {
+    content: " ⚡";
+    color: #ff0066;
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — Móviles pequeños portrait
+   ══════════════════════════════════════════ */
+@media (max-width: 480px) {
+    .input-container {
+        bottom: 1.25rem;
+        padding: 0 0.75rem;
+        max-width: 340px;
+    }
+    input {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.9rem;
+    }
+    button {
+        padding: 0.65rem 1rem;
+    }
+    .button-content span {
+        display: none;
+    }
+    .credits {
+        bottom: 0.8rem;
+        right: 1rem;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+    }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — Landscape móviles pequeños
+   ══════════════════════════════════════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+    .input-container {
+        bottom: 0.75rem;
+        max-width: 320px;
+        padding: 0 0.5rem;
+    }
+    .input-wrapper {
+        padding: 0.3rem;
+        border-radius: 50px;
+    }
+    input {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.85rem;
+    }
+    button {
+        padding: 0.55rem 0.9rem;
+        font-size: 0.85rem;
+    }
+    .button-content svg {
+        width: 16px;
+        height: 16px;
+    }
+    .credits {
+        bottom: 0.5rem;
+        right: 1rem;
+        font-size: 0.65rem;
+        padding: 3px 10px;
+    }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — Landscape pantallas medianas
+   ══════════════════════════════════════════ */
+@media (min-width: 600px) and (max-height: 500px) and (orientation: landscape) {
+    .input-container {
+        bottom: 1rem;
+        max-width: 400px;
+    }
+    input {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+    button {
+        padding: 0.65rem 1.1rem;
+    }
+    .button-content span {
+        display: inline;
+    }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — Tablets
+   ══════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .input-container {
+        max-width: 420px;
+        bottom: 2rem;
+    }
+    .credits {
+        bottom: 1rem;
+        right: 1.5rem;
+    }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — Pantallas grandes (Desktop)
+   ══════════════════════════════════════════ */
+@media (min-width: 1440px) {
+    .input-container {
+        max-width: 450px;
+        bottom: 2.5rem;
+    }
+    input {
+        padding: 1.1rem 1.5rem;
+        font-size: 1.1rem;
+    }
+    button {
+        padding: 0.9rem 1.8rem;
+        font-size: 1rem;
+    }
+    .credits {
+        bottom: 1.5rem;
+        right: 2rem;
+        font-size: 0.9rem;
+        padding: 8px 18px;
+    }
+}
+
+/* ══════════════════════════════════════════
+   SAFE AREA (iOS notch, etc.)
+   ══════════════════════════════════════════ */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .input-container {
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+    .credits {
+        bottom: calc(0.8rem + env(safe-area-inset-bottom));
+        right: calc(1rem + env(safe-area-inset-right));
+    }
+}
+
+/* ══════════════════════════════════════════
+   ANIMACIÓN EXTRA (efecto sutil en créditos)
+   ══════════════════════════════════════════ */
+@keyframes pulseGlow {
+    0% {
+        text-shadow: 0 0 0px rgba(255, 0, 102, 0);
+    }
+    100% {
+        text-shadow: 0 0 4px rgba(0, 255, 255, 0.5);
+    }
+}
+
+.credits a:hover {
+    animation: pulseGlow 0.8s ease-in-out infinite alternate;
+}
